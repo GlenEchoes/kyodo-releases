@@ -5,7 +5,7 @@
  * Easy Placeholder & Production Action Configuration:
  */
 const DMG_DOWNLOAD_URL = "https://github.com/GlenEchoes/kyodo-releases/releases/latest/download/Kyodo.dmg";
-const WEB_EXTENSION_DOWNLOAD_URL = "#kyodo-web-extension-placeholder";
+const WEB_EXTENSION_DOWNLOAD_URL = "https://chromewebstore.google.com/detail/kyodo-companion-academic/fnnifipkahbgnjmcchagdpoinaododmp";
 const EXTENSION_ZIP_DOWNLOAD_URL = "https://github.com/GlenEchoes/kyodo-releases/releases/latest/download/kyodo-extension.zip";
 const CLOSED_BETA_FORM_URL = "#closed-beta-tally-placeholder";
 const DISCORD_INVITE_URL = "https://discord.gg/ccwNMaqSz";
@@ -158,8 +158,10 @@ function initPlaceholderLinks() {
     const hasLiveStoreUrl = WEB_EXTENSION_DOWNLOAD_URL && !WEB_EXTENSION_DOWNLOAD_URL.startsWith("#");
     if (hasLiveStoreUrl) {
       el.setAttribute("href", WEB_EXTENSION_DOWNLOAD_URL);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
       el.addEventListener("click", () => {
-        trackKyodoAnalyticsEvent("extension_download", { source: "primary_ext_button" });
+        trackKyodoAnalyticsEvent("extension_download", { source: "chrome_web_store" });
       });
     } else if (EXTENSION_ZIP_DOWNLOAD_URL) {
       el.setAttribute("href", EXTENSION_ZIP_DOWNLOAD_URL);
