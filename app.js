@@ -27,7 +27,7 @@ const COMPANION_TASK_VIDEO_URLS = {
   audit: "assets/videos/in-paper-citation-audit.mp4",
   transmutation: "assets/videos/style-transmutation.mp4"
 };
-const KYODO_WORKER_BASE_URL = "https://kyodo-trial-proxy.gunjit-glen.workers.dev";
+const KYODO_WORKER_BASE_URL = "https://api.kyodolabs.com";
 
 /* ============================================================================
    0. LIGHTWEIGHT PRIVACY-SAFE WEB & DOWNLOAD FUNNEL ANALYTICS BEACON
