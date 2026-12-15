@@ -54,7 +54,7 @@ function trackKyodoAnalyticsEvent(eventName, extra = {}) {
       event: eventName,
       visitor_id: getOrCreateKyodoVisitorId(),
       referrer: document.referrer || "",
-      path: window.location.pathname + window.location.search,
+      path: window.location.pathname,
       ...extra
     };
     fetch(`${KYODO_WORKER_BASE_URL}/v1/analytics/event`, {
@@ -1497,7 +1497,7 @@ function initPricingCalculator() {
 }
 
 /* ============================================================================
-   8. 30-SEAT CLOSED BETA VERIFICATION PIPELINE & DECLARATIVE MODAL FALLBACKS
+   8. 60-SEAT CLOSED BETA VERIFICATION PIPELINE & DECLARATIVE MODAL FALLBACKS
    ============================================================================ */
 const CLIENT_DISPOSABLE_EMAIL_DOMAINS = new Set([
   "mailinator.com",
@@ -1607,7 +1607,6 @@ function initFormsAndModals() {
   const backToStep1Btn = document.getElementById("beta-back-to-step1-btn");
   const skipToTrialBtn = document.getElementById("beta-skip-to-trial-dmg-btn");
 
-  let activeBetaStatusPoller = null;
   let pendingBetaEmail = "";
   let betaAlreadyCompleted = false;
 
@@ -1625,21 +1624,17 @@ function initFormsAndModals() {
     subscriptionCode = ""
   }) {
     if (betaAlreadyCompleted) return;
-    betaAlreadyCompleted = true;
 
-    const resolvedCode =
-      String(subscriptionCode || "").trim() ||
-      "KYODO-SUB-PRO_ELITE-ANNUAL-S0B0D0U0L0H0-ALL-FNDR-EA11EC64B7";
+    const resolvedCode = String(subscriptionCode || "").trim();
+    if (!resolvedCode) return;
+    betaAlreadyCompleted = true;
 
     try {
       localStorage.setItem("kyodo_latest_subscription_code", resolvedCode);
       localStorage.setItem("kyodo_founding_scholar_seat", String(seatNumber));
+      // Tells the original signup tab (same browser) that the email link was confirmed
+      localStorage.setItem("kyodo_beta_confirmed_at", String(Date.now()));
     } catch (_) {}
-
-    if (activeBetaStatusPoller) {
-      clearInterval(activeBetaStatusPoller);
-      activeBetaStatusPoller = null;
-    }
 
     if (betaModal && betaModal.open && typeof betaModal.close === "function") {
       betaModal.close();
@@ -1652,7 +1647,7 @@ function initFormsAndModals() {
       betaConfirmedBanner.hidden = false;
     }
     if (betaConfirmedTitle) {
-      betaConfirmedTitle.textContent = `✅ Founding Scholar Seat #${seatNumber} of 30 Confirmed — Pro-Elite Unlocked`;
+      betaConfirmedTitle.textContent = `✅ Founding Scholar Seat #${seatNumber} of 60 Confirmed — Pro-Elite Unlocked`;
     }
     if (betaConfirmedNote) {
       betaConfirmedNote.textContent = `Welcome to the Founding Cohort, ${name}${email ? ` (${email})` : ""}! Your Kyodo.dmg download has started automatically, and your Full Pro-Elite Access unlocks automatically out of the box as soon as you launch Kyodo.app (or copy your Founding Scholar key below anytime).`;
@@ -1667,10 +1662,7 @@ function initFormsAndModals() {
     }
 
     startDirectDmgDownload("beta_verified", {
-      seat_number: seatNumber,
-      name,
-      email,
-      subscription_code: resolvedCode
+      seat_number: seatNumber
     });
 
     // Automatically push the Founding Scholar Pro-Elite key to the local Mac daemon on launch (retries every 4s for 15 min during DMG install)
@@ -1700,38 +1692,15 @@ function initFormsAndModals() {
     });
   }
 
-  function startBetaEmailLinkStatusPoller(emailNorm) {
-    if (activeBetaStatusPoller) clearInterval(activeBetaStatusPoller);
-    if (!emailNorm) return;
-
-    const pollStatus = async () => {
-      try {
-        const res = await fetch(
-          `${KYODO_WORKER_BASE_URL}/v1/beta/status?email=${encodeURIComponent(emailNorm)}`
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && data.verified) {
-          completeBetaVerificationAndDownload({
-            seatNumber: data.seat_number || 1,
-            name: data.name || (document.getElementById("beta-name")?.value || "Researcher").trim(),
-            email: emailNorm,
-            subscriptionCode: data.subscription_code || ""
-          });
-        }
-      } catch (_) {}
-    };
-
-    activeBetaStatusPoller = setInterval(pollStatus, 3000);
-  }
+  // The email link opens in its own tab and finishes there. Let this tab know without asking the server.
+  window.addEventListener("storage", (event) => {
+    if (event.key !== "kyodo_beta_confirmed_at" || !pendingBetaEmail || betaAlreadyCompleted) return;
+    showFormFeedback(otpFeedbackEl, "✓ Email confirmed. Your key and download are in the tab that just opened.", false);
+  });
 
   // "Skip Cohort & Download Kyodo.dmg (14-Day Free Trial)" button inside #beta-modal
   if (skipToTrialBtn) {
     skipToTrialBtn.addEventListener("click", () => {
-      if (activeBetaStatusPoller) {
-        clearInterval(activeBetaStatusPoller);
-        activeBetaStatusPoller = null;
-      }
       if (betaModal && betaModal.open && typeof betaModal.close === "function") {
         betaModal.close();
       }
@@ -1776,7 +1745,7 @@ function initFormsAndModals() {
         if (emailDomain === blocked || emailDomain.endsWith(`.${blocked}`)) {
           showFormFeedback(
             feedbackEl,
-            "Disposable temporary email addresses are not eligible for the 30-seat founding cohort.",
+            "Disposable temporary email addresses are not eligible for the 60-seat founding cohort.",
             true
           );
           return;
@@ -1850,17 +1819,10 @@ function initFormsAndModals() {
           otpInput.focus();
         }
 
-        if (data.fallback_demo_code && otpFeedbackEl) {
-          showFormFeedback(
-            otpFeedbackEl,
-            `✓ Verification code generated: <code>${data.fallback_demo_code}</code> (Enter this 6-digit code above to confirm immediately).`,
-            false
-          );
-        } else if (otpFeedbackEl) {
+        if (otpFeedbackEl) {
           otpFeedbackEl.hidden = true;
         }
 
-        startBetaEmailLinkStatusPoller(emailVal);
       } catch (_) {
         showFormFeedback(
           feedbackEl,
@@ -1941,10 +1903,6 @@ function initFormsAndModals() {
   // Step 2 -> Back to Step 1 button
   if (backToStep1Btn && betaForm && otpStepBox) {
     backToStep1Btn.addEventListener("click", () => {
-      if (activeBetaStatusPoller) {
-        clearInterval(activeBetaStatusPoller);
-        activeBetaStatusPoller = null;
-      }
       otpStepBox.hidden = true;
       betaForm.hidden = false;
     });
@@ -1958,7 +1916,20 @@ function initFormsAndModals() {
       const name = params.get("name") || "Founding Scholar";
       const email = params.get("email") || "";
       const subscriptionCode = (params.get("subscription_code") || "").trim();
+      // Keep the key out of the address bar, history and screenshots
+      window.history.replaceState(null, "", window.location.pathname);
       completeBetaVerificationAndDownload({ seatNumber: seat, name, email, subscriptionCode });
+    } else if (params.get("beta_error")) {
+      const reason = params.get("beta_error");
+      window.history.replaceState(null, "", window.location.pathname);
+      if (betaModal && typeof betaModal.showModal === "function" && !betaModal.open) betaModal.showModal();
+      showFormFeedback(
+        feedbackEl,
+        reason === "cohort_full"
+          ? "All founding cohort seats have been claimed. You can still use the 14-Day Free Trial download below."
+          : "That confirmation link is invalid or has expired. Please request a new one.",
+        true
+      );
     }
   } catch (_) {}
 
