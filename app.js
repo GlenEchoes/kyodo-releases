@@ -1461,7 +1461,7 @@ function initPricingCalculator() {
   // Check URL parameters on page load in case the user returns with ?subscription_code=KYODO-SUB-... or ?paid=1
   try {
     const urlParams = new URLSearchParams(window.location.search);
-    const returnedCode = (urlParams.get("subscription_code") || "").trim();
+    const returnedCode = (urlParams.get("licence_key") || urlParams.get("subscription_code") || "").trim();
     const isPaidFlag = urlParams.get("paid") === "1" || urlParams.get("paid") === "true";
     if (returnedCode && returnedCode.startsWith("KYODO-SUB-")) {
       triggerPostPaymentActivationFlow(returnedCode);
@@ -1876,7 +1876,7 @@ function initFormsAndModals() {
         seatNumber: data.seat_number || 1,
         name: data.name || (document.getElementById("beta-name")?.value || "Researcher").trim(),
         email: pendingBetaEmail,
-        subscriptionCode: data.subscription_code || ""
+        subscriptionCode: data.licence_key || data.subscription_code || ""
       });
     } catch (_) {
       showFormFeedback(otpFeedbackEl, "Could not verify code due to a network error. Please try again.", true);
@@ -1915,7 +1915,7 @@ function initFormsAndModals() {
       const seat = parseInt(params.get("seat") || "1", 10) || 1;
       const name = params.get("name") || "Founding Scholar";
       const email = params.get("email") || "";
-      const subscriptionCode = (params.get("subscription_code") || "").trim();
+      const subscriptionCode = (params.get("licence_key") || params.get("subscription_code") || "").trim();
       // Keep the key out of the address bar, history and screenshots
       window.history.replaceState(null, "", window.location.pathname);
       completeBetaVerificationAndDownload({ seatNumber: seat, name, email, subscriptionCode });
