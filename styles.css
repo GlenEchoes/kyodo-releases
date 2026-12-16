@@ -4585,6 +4585,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0; /* long menu options must not widen the column */
 }
 
 .form-row label {
@@ -4595,6 +4596,8 @@ dialog::backdrop {
 
 .form-row input,
 .form-row select {
+  width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--bg-quote-well);

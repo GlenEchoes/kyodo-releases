@@ -1954,23 +1954,14 @@ function initFormsAndModals() {
     });
   }
 
-  // Deep-link support for /#privacy and /#privacy-policy (r/macapps Rule 6 & Chrome Web Store)
-  function checkPrivacyHashDeepLink() {
+  // The policy is now its own page. Older links (the Chrome Web Store listing, for one) still use /#privacy.
+  function openPrivacyPageFromHash() {
     const hash = (window.location.hash || "").trim().toLowerCase();
-    if (hash === "#privacy" || hash === "#privacy-policy") {
-      const privacyModal = document.getElementById("privacy-modal");
-      if (privacyModal) {
-        if (typeof privacyModal.showModal === "function") {
-          if (!privacyModal.open) privacyModal.showModal();
-        } else {
-          privacyModal.setAttribute("open", "");
-        }
-      }
-    }
+    if (hash === "#privacy" || hash === "#privacy-policy") window.location.replace("privacy.html");
   }
 
-  checkPrivacyHashDeepLink();
-  window.addEventListener("hashchange", checkPrivacyHashDeepLink);
+  openPrivacyPageFromHash();
+  window.addEventListener("hashchange", openPrivacyPageFromHash);
 }
 
 /* ============================================================================

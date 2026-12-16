@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      const light = matchMedia("(prefers-color-scheme: light)").matches;
+      document.querySelector('meta[name="color-scheme"]').content = saved === "light" || saved === "dark" ? saved : light ? "light" : "dark";
+    } catch (_) {}
+  </script>
+  <title>Privacy Policy — Kyodo</title>
+  <meta name="description" content="What Kyodo reads, what leaves your Mac, who receives it and the choices you have.">
+  <link rel="canonical" href="https://kyodolabs.com/privacy.html">
+  <link rel="icon" href="assets/kyodo-app-icon.jpg">
+  <link rel="stylesheet" href="styles.css?v=20261216v1">
+  <style>
+    .policy { max-width: 760px; margin-inline: auto; padding: 32px 24px 80px; font-size: 1.02rem; line-height: 1.65; }
+    .policy-home { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 36px; }
+    .policy-home img { border-radius: 8px; }
+    .policy h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+    .policy h2 { font-size: 1.45rem; line-height: 1.25; margin: 48px 0 14px; scroll-margin-top: 24px; }
+    .policy h3 { font-size: 1.12rem; margin: 30px 0 10px; scroll-margin-top: 24px; }
+    .policy p, .policy ul { margin-bottom: 14px; color: var(--text-secondary); }
+    .policy ul { padding-left: 1.3em; }
+    .policy li { margin-bottom: 7px; }
+    .policy strong { color: var(--text-primary); }
+    .policy code { overflow-wrap: anywhere; }
+    .policy p a, .policy li a, .policy td a { color: var(--accent-emerald-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .policy a:focus-visible, .policy summary:focus-visible, .policy-table:focus-visible { outline: 2px solid var(--accent-emerald); outline-offset: 3px; }
+    .policy details { margin: 28px 0 0; padding: 14px 18px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .policy summary { cursor: pointer; font-weight: 700; }
+    .policy details ul { margin: 12px 0 0; list-style: none; padding: 0; }
+    .policy-table { overflow-x: auto; margin-bottom: 14px; }
+    .policy table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.95rem; }
+    .policy th, .policy td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border-subtle); }
+    .policy td { color: var(--text-secondary); }
+    @media print { .policy details, .policy-home { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="policy">
+    <a class="policy-home" href="./"><img src="assets/kyodo-app-icon.jpg" alt="" width="32" height="32">Kyodo</a>
+    <h1 id="kyodo-privacy-policy">Kyodo Privacy Policy</h1>
+<p><strong>Effective date:</strong> 16 December 2026<br />
+<strong>Applies to:</strong> Kyodo for Mac (version 1.1.3 Build 3 and later), the Kyodo browser extension, and kyodolabs.com<br />
+<strong>Earlier versions:</strong> This replaces the shorter policy that was on our website. Email us if you would like a copy of it.</p>
+
+    <details>
+      <summary>Contents</summary>
+      <ul>
+        <li><a href="#the-short-version">The short version</a></li>
+        <li><a href="#1-who-we-are">1. Who we are</a></li>
+        <li><a href="#2-what-stays-on-your-mac">2. What stays on your Mac</a></li>
+        <li><a href="#3-what-kyodo-reads-on-your-mac">3. What Kyodo reads on your Mac</a></li>
+        <li><a href="#4-what-the-browser-extension-handles">4. What the browser extension handles</a></li>
+        <li><a href="#5-what-leaves-your-mac-and-who-receives-it">5. What leaves your Mac, and who receives it</a></li>
+        <li><a href="#6-usage-statistics-from-the-mac-app">6. Usage statistics from the Mac app</a></li>
+        <li><a href="#7-website-testing-programme-and-payments">7. Website, testing programme and payments</a></li>
+        <li><a href="#8-patient-health-and-confidential-information">8. Patient, health and confidential information</a></li>
+        <li><a href="#9-why-we-use-information">9. Why we use information</a></li>
+        <li><a href="#10-who-else-can-receive-information">10. Who else can receive information</a></li>
+        <li><a href="#11-where-information-is-processed">11. Where information is processed</a></li>
+        <li><a href="#12-how-long-we-keep-information">12. How long we keep information</a></li>
+        <li><a href="#13-your-choices-and-rights">13. Your choices and rights</a></li>
+        <li><a href="#14-security">14. Security</a></li>
+        <li><a href="#15-children">15. Children</a></li>
+        <li><a href="#16-changes-to-this-policy">16. Changes to this policy</a></li>
+      </ul>
+    </details>
+    <h2 id="the-short-version">The short version</h2>
+<ul>
+<li>Kyodo keeps your library, PDFs and notes on your Mac. Some features send text or search terms over the internet. This policy says which ones.</li>
+<li>To check citations, Kyodo reads what you write in supported writing apps and in Google Docs.</li>
+<li>When you use chat or other cloud AI features, your question and relevant passages from your papers go to Google's Gemini service.</li>
+<li>When Kyodo looks for evidence, it sends search terms drawn from your sentences to public research databases.</li>
+<li>If you connect Google Docs, Kyodo may save a private citation file in your Google Drive. It contains sentences from your document. See section 5.</li>
+<li>The Mac app sends usage statistics by default. You can turn them off. They do not include your writing, but they carry a code for your Mac and are not anonymous. If you are a Founding Scholar in our testing programme, we link them to your name and email address.</li>
+<li>We do not sell your personal information or use it for advertising.</li>
+<li>Please do not use Kyodo with information that identifies patients.</li>
+</ul>
+<h2 id="1-who-we-are">1. Who we are</h2>
+<p>Kyodo is provided by Dr. Gunjit Glen Romould, Dr. Nalina Sahayaraj, Dr. Apoorva Suresh and Dr. Shruthi Kulkarni ("Kyodo", "we", "us"). "Kyodo Epistemic Labs" is the name we use on our website. We are based in India.</p>
+<p><strong>Privacy questions and requests:</strong> <a href="mailto:gunjit.glen@kyodolabs.com">gunjit.glen@kyodolabs.com</a><br />
+<strong>Grievance Officer (India):</strong> Dr. Gunjit Glen Romould, <a href="mailto:gunjit.glen@kyodolabs.com">gunjit.glen@kyodolabs.com</a></p>
+<p>We are responsible for the personal information described in this policy. If your university, hospital or employer gave you Kyodo under its own agreement, that agreement may also apply.</p>
+<h2 id="2-what-stays-on-your-mac">2. What stays on your Mac</h2>
+<p>Kyodo stores these on your Mac, in <code>~/Library/Application Support/Kyodo</code> and <code>~/.kyodo</code>:</p>
+<ul>
+<li>your paper library, links to PDFs, extracted text, search index, notes and highlights;</li>
+<li>the sentences, document titles and citations Kyodo tracks in your manuscripts;</li>
+<li>settings, sign-in tokens for Google, and your own Gemini key if you add one.</li>
+</ul>
+<p>We do not receive a copy of this library. Parts of it leave your Mac only through the features described below.</p>
+<p>These files are protected by your Mac account and by FileVault if you have it turned on. Kyodo does not add its own encryption to them. Other software running under your Mac account may be able to read them.</p>
+<h2 id="3-what-kyodo-reads-on-your-mac">3. What Kyodo reads on your Mac</h2>
+<p><strong>Writing apps.</strong> With your permission in macOS Accessibility settings, Kyodo reads text in supported apps so that it can find claims and citations. These currently include Word, Pages, Notes, TextEdit, Scrivener, Mellel, Obsidian and Folio Writer. This is the text of the document you are working on, and not only the sentence you just finished.</p>
+<p><strong>Browsers and PDF readers.</strong> Kyodo can read the address and title of your active browser tab, and can recognise papers open in Preview, Skim and Zotero. Supported browsers include Safari, Chrome, Arc, Dia, Brave, Edge and Firefox.</p>
+<p><strong>Keys, pointer and passwords.</strong> The Mac app checks whether keys such as Fn, Control and Command are held, and where you point, click and scroll, so that its shortcuts and highlights work. It does not log your keystrokes. It skips fields that macOS marks as password fields. It does not record your screen.</p>
+<p>You can withdraw Accessibility or Automation permission at any time in macOS System Settings under Privacy &amp; Security. Features that depend on them will stop working.</p>
+<p><strong>Kyodo data inside your documents.</strong> In some formats, including Word, RTF and Markdown, Kyodo stores citation data inside the document or its file attributes. This can include sentences from the manuscript, search terms and the papers you chose. If you share the file, this data can travel with it.</p>
+<h2 id="4-what-the-browser-extension-handles">4. What the browser extension handles</h2>
+<p><strong>Version 1.1.4 and later</strong> ask for your choice when you install or update the extension, and read nothing until you agree. You can turn it on for papers only, or for papers and Google Docs.</p>
+<p><strong>Version 1.1.3 and earlier</strong> do not ask. They work on papers and Google Docs as soon as they are installed. If you do not want this, remove the extension until you can update.</p>
+<p>The extension handles:</p>
+<ul>
+<li><strong>Papers you view or clip:</strong> page address, title, authors, journal, abstract, identifiers, references and PDF link. If you clip a PDF, the extension downloads it using your existing sign-in to that site.</li>
+<li><strong>Google Docs you have open:</strong> address, title, full text, the paragraph you are in, and the email address of the signed-in Google account. The extension also responds to typing and pasting in the document so that Kyodo can keep up with your changes.</li>
+<li><strong>Google Docs Kyodo is tracking:</strong> the extension may re-check these in the background, using your Google sign-in, to see whether a document was deleted.</li>
+</ul>
+<p>The extension passes this information to the Kyodo app on the same Mac, not directly to our servers. The app may then use it in the features in section 5. To look up a paper, the extension can also send its DOI to Crossref.</p>
+<p>If you turn it on for Google Docs, the extension reads the documents you open even if you have not signed in to Google through Kyodo. To stop this in version 1.1.4 or later, right-click the Kyodo icon in your browser, choose <strong>Options</strong> and turn it off, then reload any documents you have open. In any version, you can remove the extension.</p>
+<p>Our use of information received through the extension follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including its Limited Use requirements.</p>
+<h2 id="5-what-leaves-your-mac-and-who-receives-it">5. What leaves your Mac, and who receives it</h2>
+<h3 id="cloud-ai-google-gemini">Cloud AI (Google Gemini)</h3>
+<p>When you use these features, Kyodo sends text to Google's Gemini API:</p>
+<ul>
+<li><strong>Library chat:</strong> your question, up to six recent chat messages, and typically 5 to 12 passages from your papers, with titles, authors, years and DOIs. Passages can come from the full text of your PDFs and not only the abstract. Please choose papers you are allowed to share in this way.</li>
+<li><strong>The assistant:</strong> your request, the title of your current document, the titles of your saved manuscripts, your folder names and citation counts.</li>
+<li><strong>Reading some web articles:</strong> the site name and short extracts of the page, so that Kyodo can work out how the page is laid out.</li>
+</ul>
+<p>Claim checking normally runs on your Mac. An optional online mode, if enabled, sends the claim, nearby text and matching passages to Gemini.</p>
+<p>There are two ways your request reaches Google:</p>
+<ul>
+<li><strong>Through Kyodo.</strong> The request passes through our server, hosted by Cloudflare, with a device code, the feature name, your plan and your licence key. Our server passes the text to Google and is not designed to store it. We keep a count of requests for each device. We use Google's paid service. Google says it does not use paid-service prompts or responses to improve its products, and that it logs them for a limited period to detect misuse and meet legal requirements.</li>
+<li><strong>With your own Gemini key.</strong> The request goes straight from your Mac to Google under your own agreement with Google. If your key is on Google's unpaid tier, Google may use what you send to improve its products, and human reviewers may read it. Google applies its paid-service data terms to users in the European Economic Area, Switzerland and the UK. Google tells users not to send sensitive, confidential or personal information to the unpaid service. We do not control what Google does with requests made using your key. If you are in the European Economic Area, Switzerland or the UK, please use a key from a Google project with billing turned on.</li>
+</ul>
+<p>Kyodo does not use your writing, papers or chats to train AI models. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. You can avoid this sharing by not using these features.</p>
+<h3 id="research-databases-and-publishers">Research databases and publishers</h3>
+<p>To find papers, check references and locate PDFs, Kyodo sends search terms, titles, authors, DOIs or other identifiers to services including OpenAlex, Europe PMC, PubMed and other NCBI services, ClinicalTrials.gov, Crossref, Semantic Scholar, Unpaywall, arXiv, bioRxiv, DOI.org, open-access file hosts and publisher websites.</p>
+<p><strong>Search terms can be taken from sentences you write.</strong> This can happen automatically while you work, including when claim checking itself runs on your Mac. Search terms may reveal your research topic. These services also receive your IP address and handle requests under their own privacy policies.</p>
+<h3 id="google-sign-in-docs-and-drive">Google sign-in, Docs and Drive</h3>
+<p>If you choose to connect your Google account, Kyodo receives your name, email address and basic profile. It also receives permission to view, edit, create and delete your Google Docs, and to work with Drive files that Kyodo creates or you open with it. Kyodo uses this access to read your document and add or update citations. Your Mac communicates directly with Google for this.</p>
+<p><strong>Citation file in your Drive.</strong> When citations in a connected Google Doc change, Kyodo may save a file named <code>.kyodo-citations-…json.gz</code> in your Google Drive. The file contains the document's title, sentences that contain claims, search terms, possible papers and a device code. Kyodo does not share this file with anyone. You can find it in your Drive and delete it. Kyodo may create it again while your account is connected.</p>
+<p><strong>If you connected Google before version 1.1.3 (Build 2):</strong> earlier versions let anyone with the file's link open and change it. Build 2 and later remove that access the first time they start online with your Google sign-in working. If you have not updated, or have disconnected Google, check the file's sharing in your Drive or delete it.</p>
+<p>You can disconnect Google in Kyodo. This deletes the sign-in tokens from your Mac. To end the permission at Google as well, remove Kyodo at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>Kyodo's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> and the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API policy</a>, including their Limited Use requirements. We do not use this information for advertising, sell it, or use it to train general AI models.</p>
+<h3 id="devices-on-your-local-network">Devices on your local network</h3>
+<p>Kyodo runs a small service on your Mac for the browser extension and for viewing papers on an iPad. Only your own Mac can use it, apart from the iPad view. An iPad needs the private link from <strong>Cast to iPad</strong>. Anyone who has that link and is on the same network can see and annotate the papers open in Kyodo, so do not share it. The connection to the iPad is not encrypted, so avoid using it on public or shared networks.</p>
+<h3 id="updates-and-licence-checks">Updates and licence checks</h3>
+<p>The app contacts our server to look for updates and to check your plan. These requests include your IP address, and licence checks include your device code. They continue even if you turn usage statistics off.</p>
+<h2 id="6-usage-statistics-from-the-mac-app">6. Usage statistics from the Mac app</h2>
+<p>By default, the app sends our server:</p>
+<ul>
+<li>app version, plan or test group, and first and last active times;</li>
+<li>counts of citations, citation-check results, library items, open papers and chat use;</li>
+<li>a device code, which is a one-way code made from your Mac's hardware ID;</li>
+<li>names of the writing apps used with Kyodo and when they were last active;</li>
+<li>whether a Gemini key is linked, and your access status.</li>
+</ul>
+<p>This does not include your writing, document titles, paper titles or chat messages.</p>
+<p><strong>These statistics are not anonymous.</strong> The device code is the same one we use for your licence, payments and cloud AI requests. If you have given us your name or email address, for example when you bought a plan or asked for help, we could connect it to your statistics. We plan to separate the two, and will update this policy when we do.</p>
+<p><strong>For Founding Scholars in our testing programme,</strong> we link these statistics to your place in the programme, including your name and email address, so that we can follow up on your experience. We tell new members this when they join.</p>
+<p>You can turn statistics off in Kyodo's privacy settings, whether or not you are in the programme. The first report may be sent shortly after Kyodo first starts. You can ask us to delete earlier reports.</p>
+<h2 id="7-website-testing-programme-and-payments">7. Website, testing programme and payments</h2>
+<p><strong>Website visits.</strong> We store a random visitor code in your browser and record page visits and downloads, the site that referred you, and your country. The code stays in your browser until you clear site data. We use this to count visits and do not use it for advertising. We do not have an opt-out switch on the site yet. You can block these records by turning off JavaScript or using a content blocker. Our site is hosted by GitHub, which logs visitors' IP addresses for security. In older browsers, the site may load small components from unpkg.com and esm.run. Those services then receive your IP address.</p>
+<p>We do not track you across other companies' websites. Our site does not respond to browser "Do Not Track" signals.</p>
+<p><strong>Testing programme.</strong> If you apply, we collect your name and title, email address, professional profile link or ID, research field, writing app and anything you type in the "other" boxes. We use this to verify you, manage places, send your licence and contact you about the test. We send a confirmation code by email using an email delivery service. When you confirm, we keep a link between your IP address, name and email for up to 24 hours so that the app can find your licence. The confirmation link temporarily places your name, email and licence key in your browser's address bar.</p>
+<p><strong>Payments.</strong> Razorpay processes payments under its own <a href="https://razorpay.com/privacy/">privacy policy</a>. We do not receive your full card number. We keep the order and payment reference, plan, amount, status, device code and any note you give us, such as a name, email or UPI reference.</p>
+<p><strong>Messages.</strong> If you write to us, we keep your message and contact details so that we can reply.</p>
+<h2 id="8-patient-health-and-confidential-information">8. Patient, health and confidential information</h2>
+<p>Kyodo is a research and writing tool. It is not designed to store patient records or support clinical decisions. <strong>Do not use it with text that identifies a patient or research participant, or that your ethics approval, employer, journal or contract does not allow you to share.</strong> Remove identifying details first. Kyodo cannot reliably detect or remove them for you.</p>
+<p>If such information is in a document that Kyodo reads, it could be included in the sharing described in section 5. Unless we have signed a separate agreement with your organisation, we do not act as a "business associate" under the US health privacy law known as HIPAA.</p>
+<h2 id="9-why-we-use-information">9. Why we use information</h2>
+<div class="policy-table" tabindex="0" role="region" aria-label="Why we use information"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Information</th>
+<th>Legal basis in the EU and UK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provide the features you use, your licence and support</td>
+<td>Content you submit, device code, licence and contact details</td>
+<td>Our contract with you</td>
+</tr>
+<tr>
+<td>Run the testing programme</td>
+<td>Application details</td>
+<td>Steps you request before a contract, and our contract with you</td>
+</tr>
+<tr>
+<td>Take payments and keep accounts</td>
+<td>Order and payment records</td>
+<td>Contract and legal obligations</td>
+</tr>
+<tr>
+<td>Understand and improve Kyodo</td>
+<td>Usage statistics and website visits</td>
+<td>Our legitimate interest in understanding how Kyodo is used and fixing problems. You can object by turning statistics off or writing to us</td>
+</tr>
+<tr>
+<td>Keep Kyodo secure and prevent misuse</td>
+<td>Device code, request counts, IP address</td>
+<td>Our legitimate interest in security</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where we rely on consent, you can withdraw it at any time. This does not affect what we did before. We do not make decisions with legal or similarly significant effects about you using automated processing alone.</p>
+<h2 id="10-who-else-can-receive-information">10. Who else can receive information</h2>
+<p>Besides the services in section 5, we share information only with:</p>
+<ul>
+<li><strong>Service providers:</strong> Cloudflare (server and database), GitHub (website and downloads), our email provider, and Razorpay (payments);</li>
+<li><strong>Authorities,</strong> when the law requires it, or when needed to protect people, rights or security;</li>
+<li><strong>A new owner</strong> of Kyodo, if the business is sold or reorganised. We will tell you first and ask for consent where the law or Google's policies require it.</li>
+</ul>
+<p>Only our team can see testers' names, email addresses and individual usage. We do not share them with investors. We may share combined figures that do not identify anyone.</p>
+<p>We do not sell personal information. We do not share it for advertising based on your activity across other sites.</p>
+<h2 id="11-where-information-is-processed">11. Where information is processed</h2>
+<p>We operate from India. Our providers process information in other countries, including the United States, and Cloudflare stores and caches data in multiple locations. Privacy laws in these countries may differ from yours. If you are in the EU or UK and want to know more about how your information is transferred, write to us.</p>
+<h2 id="12-how-long-we-keep-information">12. How long we keep information</h2>
+<ul>
+<li><strong>On your Mac:</strong> until you delete it. Removing the app may leave the folders in section 2 behind, so delete them as well.</li>
+<li><strong>Email confirmation records and the IP link:</strong> up to 24 hours.</li>
+<li><strong>Unfinished payment orders:</strong> 7 days.</li>
+<li><strong>Licence, contact, testing programme, usage, request count and website records:</strong> we do not delete these automatically yet. We keep them while we need them to run Kyodo, or until you ask us to delete them.</li>
+<li><strong>Payment records:</strong> for as long as tax and accounting law requires, even if you ask us to delete other records.</li>
+<li><strong>Chat text passing through our server:</strong> not stored by us. Google's retention is described in its terms.</li>
+</ul>
+<h2 id="13-your-choices-and-rights">13. Your choices and rights</h2>
+<p><strong>In Kyodo and on your Mac,</strong> you can turn off usage statistics, withdraw macOS permissions, avoid cloud features, disconnect Google, remove the extension, and delete local files.</p>
+<p><strong>Local-Only setting.</strong> This setting limits certain online lookups and statistics for the papers and folders it covers. <strong>It does not block library chat.</strong> If you choose a Local-Only paper and ask about it in chat, passages from it go to Google as described in section 5. That choice is yours, so please do not chat with a paper that must stay on your Mac.</p>
+<p><strong>The network activity view</strong> (⌘⇧G) lists Kyodo's recent chat and cloud AI requests and some of its other outbound activity. This list stays on your Mac and is not sent to us. It is not a complete record of all network traffic.</p>
+<p><strong>Requests to us.</strong> Depending on where you live, you may have the right to:</p>
+<ul>
+<li>ask whether we hold your information and get a copy;</li>
+<li>correct, complete or delete it;</li>
+<li>object to or limit how we use it, or withdraw consent;</li>
+<li>receive information you gave us in a portable format;</li>
+<li>name someone to exercise your rights if you die or cannot act;</li>
+<li>complain to a regulator.</li>
+</ul>
+<p>Write to <a href="mailto:gunjit.glen@kyodolabs.com">gunjit.glen@kyodolabs.com</a>. Tell us the email address you used with Kyodo and, if possible, your device code. It appears as <code>deviceId</code> in the statistics preview in Kyodo's privacy settings. We may need to check your identity. We aim to acknowledge requests within 48 hours and to resolve them within one month. If the law gives us more time and we need it, we will explain why. We will not treat you worse for using your rights.</p>
+<p><strong>Complaints.</strong> Please contact our Grievance Officer first if you can. In the EU you can complain to your national data protection authority, and in the UK to the Information Commissioner's Office. In India you can use the Grievance Officer now, and will be able to complain to the Data Protection Board of India once the relevant provisions take effect.</p>
+<h2 id="14-security">14. Security</h2>
+<p>Connections from Kyodo to our server and to Google use encrypted HTTPS, and access to our admin tools requires a key. No system is completely secure. Kyodo's local files and its connection to devices on your local network have the limits described in sections 2 and 5. If a breach affects your information, we will tell you and the authorities as the law requires.</p>
+<p>To report a security problem, write to <a href="mailto:gunjit.glen@kyodolabs.com">gunjit.glen@kyodolabs.com</a>.</p>
+<h2 id="15-children">15. Children</h2>
+<p>Kyodo is for adults. You must be at least 18 to use it. We do not knowingly collect information from anyone under 18. If you think we have, contact us and we will delete it.</p>
+<h2 id="16-changes-to-this-policy">16. Changes to this policy</h2>
+<p>We will post changes on this page with a new effective date. You can ask us for earlier versions. If a change is significant, we will tell you in the app or by email before it takes effect, and ask for your consent where the law or a platform's rules require it.</p>
+  </main>
+</body>
+</html>
